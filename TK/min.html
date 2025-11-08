@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>demosivu</title>
+    <style>
+       
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Ripple effect */
+        .ripple-button {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.7);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+      
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(to right, #4CAF50, #2196F3);
+            width: 0%;
+            z-index: 1000;
+            transition: width 0.2s ease-out;
+        }
+
+        /* Clock Style */
+        #clock {
+            position: absolute;
+            right: 20px;
+            color: white;
+            font-size: 1.2rem;
+            font-family: 'Arial', sans-serif;
+        }
+
+        #hero{
+            background-color: beige;
+            height: 400px;
+            background-image: url(kuvat/kuva1.png);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center; 
+
+        }
+
+        #maisema{
+            background-color: lightblue;
+            height: 400px;
+            background-image: url('kuvat/kuva2.png');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+
+        }
+         main{
+            border: 1px dashed gray ;
+            margin: 0;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+            background-color: white;
+        }
+
+        
+
+
+        #buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+
+.button {
+    padding: 12px 28px;
+    border: 2px solid rgba(121, 57, 57, 0.4);
+    border-radius: 8px;
+    background: rgba(25, 116, 87, 0.08); /* kevyt lasimainen */
+    backdrop-filter: blur(6px);
+    color: #7d6f6f;
+    font-size: 1rem;
+    cursor: pointer;
+
+    transition: 
+        transform 0.25s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease;
+}
+
+/* Hover */
+.button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.7);
+    transform: translateY(-3px); /* pieni liike */
+}
+
+/* Klikattu */
+.button:active {
+    background: rgba(255, 255, 255, 0.25); /* tummempi mutta ei liian */
+    transform: translateY(0); /* palautuu painettaessa */
+}
+
+.dot{
+    height: 40px;
+    height: 40px;
+
+    position: absolute;
+    z-index: 200;
+}
+
+.dot::before{
+    font: optional;
+    content: '❤️';
+}
+header{
+           height: 100px;
+           background-color: rgb(70, 40, 40);
+           display: flex;
+           justify-content: center;
+           align-items: center;
+           position: fixed;
+           width: 100%;
+           top:0;
+           left:0;
+           right: 0;
+           z-index:20;
+           
+
+
+        }
+#parallax{
+    margin-top: 100px;
+    height: 600px;
+    /*overflow: hidden;*/
+    position: relative;
+    background-color: blueviolet;
+}
+.layer{
+    position:fixed;
+    width:100% ;
+    
+    height: 600px;
+    background-repeat: no-repeat ;
+    background-position: bottom center;
+}
+
+.layer1{
+    background-image: url(kuvat/ilu_01.jpg);
+}
+.layer2{
+    background-image: url(kuvat/ilu_02.png);
+}
+.layer3{
+    background-image: url(kuvat/ilu_03.png);
+
+}
+.layer4{
+    background-image: url(kuvat/ilu_04.png);
+    background-position: bottom  right;
+}
+.layer5{
+    background-image:url(kuvat/ilu_05.png) ;
+}
+.layer6{
+    background-image: url(kuvat/ilu_06.png);
+}
+       
+    </style>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+</head>
+<body>
+    <div id="particles-js"></div>
+    <div id="progress-bar"></div>
+    <header>
+        <h1>sivun otsikko</h1>
+        <div id="clock"></div>
+    </header>
+    <div id="parallax">
+        <div class="layer layer1"  data-speed="15" > </div>
+        <div class="layer layer2" data-speed="10" > </div>
+        <div class="layer layer3" data-speed="20"> </div>
+        <div class="layer layer4" data-speed="60"> </div>
+        <div class="layer layer5"  data-speed="80"> </div>
+        <div class="layer layer6" data-speed="100" > </div>
+    </div>
+    
+    <main>
+        <div id="laatikko"> </div>
+        <h2>minun sivu</h2>
+
+   
+        <div id="hero">TÄHÄN HEROKUVA</div>
+        <button id="click" class=" button">click</button>
+        <button id="draw" class=" button">piirtä</button>
+        <button id="color" class=" button">vaihta väri</button>
+        <div class="reveal">
+        
+           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut magna sed purus luctus molestie. Integer vitae fermentum nisi. Nulla facilisi. Nam nec vehicula risus. Suspendisse potenti. Phasellus feugiat neque vel massa condimentum, eu ultricies nisi molestie. Vivamus aliquet pretium arcu, sed gravida neque pellentesque a. Suspendisse tincidunt, libero non tincidunt sagittis, eros urna tincidunt lacus, in sollicitudin ipsum leo posuere arcu.
+
+           Quisque eget massa ut elit ornare dapibus. Aliquam tempus mattis pharetra. Maecenas interdum dapibus turpis, nec viverra urna placerat eget. Curabitur dictum arcu id sapien ullamcorper, sed hendrerit mi sagittis. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus sagittis lacus id lacus tempor gravida. Integer et urna quis ipsum tincidunt aliquet. Etiam sit amet leo id lorem consectetur cursus eget sit amet magna. Nulla porttitor sem vel dui dignissim, quis porta enim volutpat.
+
+          </div>
+
+
+          <div id="maisema">tähän maisesma</div>
+          <div class="reveal">
+             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut magna sed purus luctus molestie. Integer vitae fermentum nisi. Nulla facilisi. Nam nec vehicula risus. Suspendisse potenti. Phasellus feugiat neque vel massa condimentum, eu ultricies nisi molestie. Vivamus aliquet pretium arcu, sed gravida neque pellentesque a. Suspendisse tincidunt, libero non tincidunt sagittis, eros urna tincidunt lacus, in sollicitudin ipsum leo posuere arcu.
+
+            Quisque eget massa ut elit ornare dapibus. Aliquam tempus mattis pharetra. Maecenas interdum dapibus turpis, nec viverra urna placerat eget. Curabitur dictum arcu id sapien ullamcorper, sed hendrerit mi sagittis. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus sagittis lacus id lacus tempor gravida. Integer et urna quis ipsum tincidunt aliquet. Etiam sit amet leo id lorem consectetur cursus eget sit amet magna. Nulla porttitor sem vel dui dignissim, quis porta enim volutpat.
+
+      </div>
+ </main>
+ <footer></footer>
+ <script>
+    let click = document.querySelector('#click');
+    let header = document.querySelector('header');
+    let draw = document.querySelector('#draw');
+
+    // Update clock
+    function updateClock() {
+        const now = new Date();
+        const timeString = now.toLocaleTimeString();
+        document.getElementById('clock').textContent = timeString;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Scroll event handler
+    window.addEventListener('scroll', (e) => {
+        let top = pageYOffset;
+        
+        // Update progress bar
+        const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (window.scrollY / windowHeight) * 100;
+        document.getElementById('progress-bar').style.width = scrolled + '%';
+        
+        // Parallax effect
+        let layers = document.getElementsByClassName("layer");
+        var layer, speed, yPos;
+        for (var i = 0; i < layers.length; i++) {
+            layer = layers[i];
+            speed = layer.getAttribute('data-speed');
+            var yPos = -(top * speed / 100);
+            layer.style.transform = `translate3d(0px, ${yPos}px, 0px)`;
+            layer.style.transition = 'transform 0.1s ease-out';
+        }
+    });
+
+    let drawing =false
+////////////katso tämä osuus uudestaan//////////////
+    const drawDot = (event) =>{
+        console.log('toimii');
+        console.log(event.clientX, event.clientY);
+
+        let dot = document.createElement('div');
+        dot.className = 'dot';
+
+        dot.style.left = event.clientX -20 + 'px';
+        dot.style.top = event.clientY -20 + 'px';
+
+        document.body.appendChild(dot);
+        
+    }
+
+    ////////////////////////////////////////
+
+    const  myHandler = () => {
+        if( drawing){
+             window.removeEventListener('click', drawDot)
+            draw.textContent = 'piirtö päälle'
+
+        }else{
+            window.addEventListener('click', drawDot)
+            draw.textContent = 'piirtö pois'
+        }
+        drawing = !drawing;
+        };
+
+
+
+    draw.addEventListener('click', myHandler);
+
+    console.log(click);
+    click.addEventListener('click', (event) => {
+        console.log('nappia on klikattu');
+        console.log(event);
+    });
+    
+    document.querySelector('#color').addEventListener('dblclick', () => {
+        console.dir(header);
+        header.style.backgroundColor = 'rgb(20, 100, 100)';
+        
+    });
+
+    ///näpäimistö eventi:
+    window.addEventListener('keydown',(event) =>{
+        console.log(event);
+        if(event.key === 'r'){
+        header.style.backgroundColor = 'green';
+        }
+    })
+
+     window.addEventListener('keyup',(event) =>{
+        console.log(event);
+        if(event.key === 'r'){
+        header.style.backgroundColor = '';
+        }
+    })
+
+    // Initialize particles.js
+    particlesJS('particles-js', {
+        particles: {
+            number: { value: 80, density: { enable: true, value_area: 800 } },
+            color: { value: '#ffffff' },
+            shape: { type: 'circle' },
+            opacity: { value: 0.5, random: false },
+            size: { value: 3, random: true },
+            line_linked: { enable: true, distance: 150, color: '#ffffff', opacity: 0.4, width: 1 },
+            move: { enable: true, speed: 6, direction: 'none', random: false, straight: false, out_mode: 'out', bounce: false }
+        },
+        interactivity: {
+            detect_on: 'canvas',
+            events: {
+                onhover: { enable: true, mode: 'repulse' },
+                resize: true
+            }
+        },
+        retina_detect: true
+    });
+
+    // Reveal elements on scroll
+    function reveal() {
+        const reveals = document.querySelectorAll('.reveal');
+        
+        reveals.forEach(element => {
+            const windowHeight = window.innerHeight;
+            const elementTop = element.getBoundingClientRect().top;
+            const elementVisible = 150;
+            
+            if (elementTop < windowHeight - elementVisible) {
+                element.classList.add('active');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', reveal);
+    reveal(); // Initial check
+
+    // Add ripple effect to buttons
+    const buttons = document.querySelectorAll('.button');
+    buttons.forEach(button => {
+        button.classList.add('ripple-button');
+        button.addEventListener('click', function(e) {
+            const ripple = document.createElement('span');
+            ripple.classList.add('ripple');
+            this.appendChild(ripple);
+            
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size/2;
+            const y = e.clientY - rect.top - size/2;
+            
+            ripple.style.width = ripple.style.height = `${size}px`;
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            
+            ripple.addEventListener('animationend', () => ripple.remove());
+        });
+    });
+
+ </script>
+</body>
+</html>
